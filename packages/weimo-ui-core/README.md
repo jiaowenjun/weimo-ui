@@ -31,7 +31,38 @@
 
 完整可导入路径以 [`package.json#exports`](./package.json) 为准。
 
-## 快速开始
+## 按需安装源码
+
+适用于已初始化 shadcn 的 React 19 + TypeScript 项目。项目需要有 `components.json`，构建工具需要支持从 TSX 导入 CSS。可以直接复制文档站组件页的安装命令。
+
+```bash
+npx shadcn@4.24.1 add https://jiaowenjun.github.io/weimo-ui/core/r/text-button.json
+```
+
+经常使用时，可以先注册一次 `@weimo`，再按名称查询和安装。
+
+```bash
+npx shadcn@4.24.1 registry add '@weimo=https://jiaowenjun.github.io/weimo-ui/core/r/{name}.json'
+npx shadcn@4.24.1 list @weimo
+npx shadcn@4.24.1 add @weimo/text-button @weimo/slider
+```
+
+CLI 将组件、CSS 和共用工具写入 `components.json` 的 `aliases.components` 对应目录下的 `weimo/`，并按组件添加第三方依赖。默认路径下可以这样使用。
+
+```tsx
+import { TextButton } from '@/components/weimo/text-button'
+
+export function Example() {
+  return <TextButton variant="ghost">保存</TextButton>
+}
+```
+
+- 单装 `slider` 无需新增 npm 依赖。`text-button` 依赖 `clsx` 和 `tailwind-merge`。组合组件会带上必要的内部组件与工具。
+- 安装版使用原生 CSS 与 `--weimo-*` 变量，保留 `.dark` 暗色主题。可在项目样式中覆盖 `--weimo-radius` 等变量。组件类名与 npm 版相同，请避免在同一页面混用两份实现。
+- 源码由调用项目维护。升级前可用 `npx shadcn@4.24.1 add @weimo/text-button --dry-run` 查看变更，合并时留意共享文件的本地修改。
+- 直接安装 Registry 组件无需 `weimo-ui-core`。若项目还使用 `weimo-ui-template`、`weimo-ui-editor` 等 npm 包，请保留它们声明的 core peer 依赖。
+
+## 使用 npm 包
 
 ### 1. 安装
 
@@ -109,7 +140,21 @@ pnpm verify        # 类型、测试、构建产物与公开入口检查
 pnpm site:dev      # 文档站开发预览
 ```
 
-文档站位于 `site/`，只通过本包公开子路径消费组件。推送到 `main` 后，GitHub Actions 自动构建并部署到 GitHub Pages。
+### Registry 构建与验证
+
+以下命令在 `packages/weimo-ui-core` 下执行。首次构建文档站前，先在仓库根目录运行 `pnpm --filter weimo-ui-core-site... build`，以构建模板等工作区依赖。
+
+```bash
+pnpm registry:build             # 生成 site/public/r/，无需启动服务器
+pnpm test:registry              # 检查目录、依赖、样式与重复文件
+pnpm site:build                 # 生成文档站及 site/dist/r/
+pnpm test:registry:smoke        # 真实 CLI 单装、分批安装和全量安装，再跑 tsc 与 Vite
+pnpm test:registry:smoke --all  # 额外逐项安装到独立 React 项目
+```
+
+生成器读取 [组件目录](./site/src/docs/catalog/packages/weimo-ui-core/manifest.ts)、`package.json#exports` 与 `src/`。每个 JSON 都包含完整的本地依赖，直接 URL 和命名空间安装使用相同的文件。所有入口共享固定的目标文件名，新增同名文件会在构建时报告冲突。生成目录无需提交。
+
+启动 `pnpm site:dev` 后可在其他项目执行 `npx shadcn@4.24.1 add http://localhost:4176/weimo-ui/core/r/text-button.json`。修改源码后重新运行 `pnpm registry:build` 即可刷新安装清单。站点构建会自动重新生成，推送到 `main` 后由现有 GitHub Pages 工作流发布到 `/weimo-ui/core/r/`。
 
 ## License
 

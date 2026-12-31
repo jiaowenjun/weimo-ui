@@ -4,5 +4,6 @@ site/dist
 .DS_Store
 *.tsbuildinfo
 pages-dist
+packages/weimo-ui-core/site/public/r/
 reference/zcode/
 reference/dsh/

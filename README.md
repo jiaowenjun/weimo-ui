@@ -20,6 +20,16 @@ weimo-ui 组件家族 monorepo:八个独立 npm 包,共享一个文档站。
 - 包间依赖 = peerDependencies(语义带,面向 npm 消费方) + devDependencies(`workspace:*`,本地联测)
 - 单 GitHub Pages:八站经 vite `base: /weimo-ui/<短名>/` 按路径收纳,根目录落地页导航
 
+## 按需安装 core 组件
+
+在已初始化 shadcn 的 React 19 + TypeScript 项目中，可直接安装组件源码，无需安装 `weimo-ui-core`。
+
+```bash
+npx shadcn@4.24.1 add https://jiaowenjun.github.io/weimo-ui/core/r/text-button.json
+```
+
+[安装指南](./packages/weimo-ui-core/README.md#按需安装源码)包含 `@weimo` 命名空间、主题定制与本地验证步骤。其余七个 npm 包仍依赖 `weimo-ui-core`。
+
 ## 本地开发
 
 ```bash

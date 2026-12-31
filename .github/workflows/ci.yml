@@ -36,3 +36,6 @@ jobs:
         run: pnpm --filter ${{ matrix.package }}-site... build
       - name: Verify package
         run: pnpm --dir packages/${{ matrix.package }} verify
+      - name: Install core registry items in an isolated React project
+        if: matrix.package == 'weimo-ui-core'
+        run: pnpm --dir packages/weimo-ui-core test:registry:smoke

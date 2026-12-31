@@ -1,3 +1,57 @@
+.registry-install {
+  padding: 0 var(--space-card-pad);
+  font-size: var(--font-size-sm);
+}
+
+.registry-install summary {
+  padding-block: 11px;
+  cursor: pointer;
+  font-weight: 560;
+}
+
+.registry-install summary code {
+  margin-left: 6px;
+  color: var(--color-text-secondary);
+}
+
+.registry-install__body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 10px;
+  padding-bottom: var(--space-card-pad);
+  overflow-wrap: anywhere;
+}
+
+.registry-install__body p {
+  margin: 0;
+  color: var(--color-text-secondary);
+}
+
+.registry-install__actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.registry-install__actions select {
+  max-width: 100%;
+  padding: 6px;
+  font-family: var(--font-mono);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  background: var(--color-bg-card);
+  cursor: pointer;
+}
+
+.registry-install__command {
+  padding: 10px;
+  background: var(--color-bg-page);
+  border-radius: var(--radius-sm);
+  user-select: all;
+}
+
 .component-preview-card-demo__category {
   grid-column: 1 / -1;
   margin: 10px 0 0;

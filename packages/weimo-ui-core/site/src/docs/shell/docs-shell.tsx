@@ -12,6 +12,7 @@ import {
   componentDocs,
 } from '../catalog/component-docs'
 import { componentHref, componentPath } from '../routes'
+import { RegistryInstall } from '../pages/registry-install'
 import { type DocsOutletContext } from './docs-outlet-context'
 
 const homePageUrl = 'https://jiaowenjun.github.io/weimo-ui/'
@@ -57,6 +58,7 @@ export function DocsShell() {
         </FrostedIconButton>
       }
     >
+      {selected && <RegistryInstall key={selected.id} page={selected.id} />}
       <Outlet context={outletContext} />
     </SiteTemplate>
   )
